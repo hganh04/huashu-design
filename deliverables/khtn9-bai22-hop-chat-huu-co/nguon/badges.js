@@ -1,0 +1,5 @@
+const sharp=require('sharp');
+const ok=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><circle cx="128" cy="128" r="120" fill="#12B89A" stroke="#FFFFFF" stroke-width="12"/><path d="M 72 132 L 112 172 L 188 92" stroke="#FFFFFF" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const no=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><circle cx="128" cy="128" r="120" fill="#E84855" stroke="#FFFFFF" stroke-width="12"/><path d="M 84 84 L 172 172 M 172 84 L 84 172" stroke="#FFFFFF" stroke-width="26" fill="none" stroke-linecap="round"/></svg>`;
+const star=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><path d="M128 14 L160 92 L244 98 L180 152 L200 236 L128 190 L56 236 L76 152 L12 98 L96 92 Z" fill="#FFC23C" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/></svg>`;
+(async()=>{for(const [n,s] of [['badge_ok',ok],['badge_no',no],['star',star]]) await sharp(Buffer.from(s)).png().toFile('assets/'+n+'.png');console.log('badges ok')})();
